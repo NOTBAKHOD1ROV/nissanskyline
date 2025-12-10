@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nissan Skyline GT-R — Showcase</title>
+  <meta name="description" content="Nissan Skyline GT-R: history, specs, gallery, timeline and dealership." />
+  <style>
+    /* -------------------- Base / Reset -------------------- */
+    :root{--bg:#05060a;--card:#0b0d13;--muted:#9aa6b2;--neon:#00b8ff;--accent:radial-gradient(#00b8ff22,#0066ff22);}html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#dbeaf6;background:radial-gradient(1200px 600px at 10% 10%,rgba(0,184,255,0.04),transparent), var(--bg);}a{color:inherit;text-decoration:none}
+    *{box-sizing:border-box}
+    img{max-width:100%;height:auto;display:block}
+
+    /* -------------------- Layout -------------------- */
+    header{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;z-index:50;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);backdrop-filter: blur(6px)}
+    .logo{display:flex;align-items:center;gap:12px;color:var(--neon);font-weight:700}
+    .nav{display:flex;gap:12px;align-items:center}
+    .nav a{padding:8px 12px;border-radius:8px;color:var(--muted);font-size:14px}
+    .nav a:hover{color:#fff;background:rgba(255,255,255,0.03)}
+    .container{max-width:1200px;margin:120px auto 80px;padding:0 20px}
+
+    /* -------------------- Hero -------------------- */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    .hero-left{padding:20px}
+    .eyebrow{color:var(--neon);text-transform:uppercase;font-weight:700;letter-spacing:1px;font-size:13px}
+    h1{font-size:44px;margin:12px 0;color:#e6f7ff;text-shadow:0 6px 30px rgba(0,184,255,0.06)}
+    p.lead{color:var(--muted);line-height:1.6}
+    .cta-row{margin-top:20px;display:flex;gap:12px;align-items:center}
+    .btn{padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer;border:0;background:transparent;position:relative;overflow:hidden}
+    .btn.neon{color:var(--neon);border:1px solid rgba(0,184,255,0.14);box-shadow:0 6px 30px rgba(0,184,255,0.08);}
+    .btn.glow::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg, rgba(0,184,255,0.06), rgba(0,100,255,0.06));mix-blend-mode:screen;pointer-events:none}
+
+    .hero-right{display:flex;justify-content:center;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:18px;padding:12px;width:100%;max-width:460px;box-shadow:0 8px 40px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .car-preview{position:relative;height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#09121a,#071018)}
+    .car-preview img{object-fit:cover;height:100%;width:100%;filter:contrast(1.05) saturate(1.1)}
+
+    /* -------------------- Sections -------------------- */
+    section{margin-top:48px}
+    .grid{display:grid;gap:18px}
+    .two-col{grid-template-columns:1fr 380px}
+    .card-panel{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+
+    /* -------------------- Specs Table -------------------- */
+    table{width:100%;border-collapse:collapse;color:#cfeeff}
+    th,td{padding:10px 12px;border-bottom:1px dashed rgba(255,255,255,0.03);text-align:left}
+    th{color:var(--neon);font-weight:700;font-size:14px}
+
+    /* -------------------- Gallery & Slider -------------------- */
+    .gallery{display:flex;gap:12px;flex-wrap:wrap}
+    .gallery .thumb{width:calc(33% - 8px);min-width:120px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.02)}
+
+    .slider{position:relative;overflow:hidden;border-radius:12px}
+    .slides{display:flex;transition:transform 0.6s cubic-bezier(.2,.9,.2,1)}
+    .slide{min-width:100%;flex-shrink:0}
+    .slider .controls{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);display:inline-block;margin:0 6px}
+    .dot.active{background:var(--neon);box-shadow:0 0 12px var(--neon)}
+
+    /* -------------------- Timeline -------------------- */
+    .timeline{display:flex;gap:18px;overflow:auto;padding-bottom:6px}
+    .generation{min-width:220px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    .generation h4{margin:6px 0}
+
+    /* -------------------- Dealership Form -------------------- */
+    form .row{display:flex;gap:12px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;background:#071118;border:1px solid rgba(255,255,255,0.03);color:#dff5ff}
+    .error{color:#ff7a7a;font-size:13px;margin-top:6px}
+
+    /* -------------------- Animations & neon effects -------------------- */
+    .neon-text{font-weight:900;background:linear-gradient(90deg,var(--neon),#7ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 6px 16px rgba(0,184,255,0.08)}
+    .glow-border{box-shadow:0 8px 40px rgba(0,184,255,0.08),0 0 32px rgba(0,184,255,0.04) inset}
+
+    [data-animate]{opacity:0;transform:translateY(10px);transition:all .7s cubic-bezier(.2,.9,.2,1)}
+    [data-animate].in{opacity:1;transform:none}
+
+    /* -------------------- Responsive -------------------- */
+    @media (max-width:980px){.hero{grid-template-columns:1fr}header{padding:10px 14px}.container{margin-top:100px} .two-col{grid-template-columns:1fr} .gallery .thumb{width:calc(50% - 8px)}}
+    @media (max-width:560px){h1{font-size:28px}.hero-right{order:-1}.gallery .thumb{width:100%} .nav{display:none}}
+
+   @media (max-width: 600px) {
+.hero { padding: 80px 20px; }
+.hero h1 { font-size: 1.8rem; }
+.hero button { width: 100%; margin-bottom: 10px; }
+.specs-table td, .specs-table th { padding: 8px; }
+.featured-card { flex-direction: column; text-align: center; }
+.featured-card img { width: 100%; }
+form input, form textarea { width: 100%; }
+}
+
+
+@media (max-width: 600px) {
+/* Existing responsive rules remain above */
+
+
+/* Hide image slider on small screens */
+.slider, .slider-container, .slider-wrapper { display: none !important; }
+/* Optionally show a single static image instead */
+.mobile-slider-placeholder {
+display: block;
+width: 100%;
+max-width: 100%;
+margin: 20px auto;
+border-radius: 10px;
+box-shadow: 0 0 20px rgba(0, 150, 255, 0.4);
+}
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M2 12h20" stroke="#00b8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/></svg>Nissan GT-R</div>
+    <nav class="nav">
+      <a href="#hero">Home</a>
+      <a href="#history">History</a>
+      <a href="#specs">Specs</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#generations">Generations</a>
+      <a href="#dealership">Dealership</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO / Neon landing -->
+    <section id="hero" class="hero" data-animate>
+      <div class="hero-left">
+        <div class="eyebrow">Iconic Japanese Supercar</div>
+        <h1 class="neon-text">Nissan Skyline GT-R <span style="color:var(--muted);font-weight:600">(R34)</span></h1>
+        <p class="lead">Born of motorsport, engineered for the road. The R34 GT-R represents the golden era of Japanese performance — razor-sharp handling, twin-turbo power, and a tech-forward cockpit that still inspires builders and drivers today.</p>
+        <div class="cta-row">
+          <button class="btn neon glow glow-border" onclick="scrollToSection('generations')">Explore Generations</button>
+          <button class="btn" onclick="scrollToSection('gallery')" style="color:var(--muted);border:1px solid rgba(255,255,255,0.03);">View Gallery</button>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">Animated subtitle: <span id="animated-sub"></span></div>
+      </div>
+      <div class="hero-right">
+        <div class="card" data-animate>
+          <div class="car-preview">
+            <img id="main-car" src="/photo_2025-12-09_16-53-45.jpg" alt="Nissan Skyline GT-R R34">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" data-animate>
+      <div class="grid two-col">
+        <div class="card-panel">
+          <h3 class="neon-text">A Brief History</h3>
+          <p style="color:var(--muted)">The Skyline GT-R lineage began as a race-bred performance model in the late 1960s. It evolved across generations — R32, R33, R34 — before becoming the R35 in 2007. Each generation pushed the boundaries of handling, electronics and engine tuning. The R34 (produced 1999–2002) combined a potent RB26DETT inline-six with advanced ATTESA E-TS all-wheel-drive and Super-HICAS four-wheel steering in some variants.</p>
+          <ul style="color:var(--muted);margin-top:12px;line-height:1.6">
+            <li><strong>R32</strong> — The Godzilla era (1989): dominant in touring car racing.</li>
+            <li><strong>R33</strong> — Refined aerodynamics and chassis (1995).</li>
+            <li><strong>R34</strong> — Iconic styling, integrated electronics (1999).</li>
+            <li><strong>R35</strong> — Modern GT-R reborn with VR38 engine (2007+).</li>
+          </ul>
+        </div>
+        <aside class="card-panel">
+          <h4>Why enthusiasts love the R34</h4>
+          <p style="color:var(--muted)">Balanced chassis, tunability, timeless design, and a deep motorsport heritage — perfect for collectors, tuners, and drivers who love mechanical feedback.</p>
+          <div style="margin-top:12px">
+            <strong style="color:var(--neon)">Signature features</strong>
+            <ol style="color:var(--muted);line-height:1.7;margin:8px 0 0 18px">
+              <li>RB26DETT Twin-Turbo</li>
+              <li>ATTESA E-TS AWD</li>
+              <li>Advanced driver-focused cockpit</li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SPECS -->
+    <section id="specs" data-animate>
+      <div class="card-panel">
+        <h3 class="neon-text">Performance Specs — R34 Skyline GT-R (typical)</h3>
+        <table>
+          <tbody>
+            <tr><th>Engine</th><td>RB26DETT 2.6L inline-6, twin-turbo</td></tr>
+            <tr><th>Power (stock)</th><td>~276 hp (Japanese limit) — tunable far beyond</td></tr>
+            <tr><th>Torque</th><td>~260–280 lb·ft</td></tr>
+            <tr><th>Drivetrain</th><td>ATTESA E-TS AWD with limited-slip center diff</td></tr>
+            <tr><th>Transmission</th><td>6-speed manual (some markets), 5-speed manual earlier</td></tr>
+            <tr><th>0–100 km/h</th><td>~5.0–5.5 seconds (varies with tune)</td></tr>
+            <tr><th>Top speed</th><td>electronically limited in many markets (~250 km/h+)</td></tr>
+            <tr><th>Weight</th><td>~1,540–1,600 kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GALLERY + SLIDER -->
+    <section id="gallery" data-animate>
+      <div class="grid">
+        <h3 class="neon-text">Image Gallery</h3>
+        <div class="card-panel">
+          <div class="slider" id="js-slider">
+            <div class="slides" id="slides">
+              <div class="slide"><img src="/nissan33.jpg" alt="Nissan Skyline GTR R-33"></div>
+              <div class="slide"><img src="/nissan34.jpg" alt="Nissan Skyline GTR R-34"></div>
+              <div class="slide"><img src="/nissan35.jpg" alt="Nissan-Skyline GTR R-35"></div>
+            </div>
+            <div class="controls">
+              <div style="display:flex;align-items:center"><button class="btn" id="prev">◀</button></div>
+              <div style="display:flex;align-items:center">
+                <span class="dot" data-dot="0"></span>
+                <span class="dot" data-dot="1"></span>
+                <span class="dot" data-dot="2"></span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px" class="gallery">
+            <div class="thumb"><img src="/nissan33.jpg" alt="Nissan Skyline GTR R-33"></div>
+            <div class="thumb"><img src="/nissan34.jpg  " alt="Nissan Skyline GTR R-34"></div>
+            <div class="thumb"><img src="/nissan35.jpg" alt="Nissan Skyline GTR R-35"></div>
+          </div>
+        </div>
+    </section>
+
+    <!-- GENERATIONS TIMELINE -->
+    <section id="generations" data-animate>
+      <h3 class="neon-text">Skyline GT-R Generations</h3>
+      <div class="timeline" aria-hidden="false">
+        <article class="generation card-panel">
+          <h4>R32 (1989)</h4>
+          <p style="color:var(--muted)">Introduced all-wheel-drive and turbocharged dominance in touring car racing.</p>
+          <strong>Notable:</strong> Group A success
+        </article>
+        <article class="generation card-panel">
+          <h4>R33 (1995)</h4>
+          <p style="color:var(--muted)">Improved chassis rigidity and safety, longer wheelbase.</p>
+        </article>
+        <article class="generation card-panel">
+          <h4>R34 (1999)</h4>
+          <p style="color:var(--muted)">The icon: advanced electronics, driver-focused cockpit, RB26DETT.</p>
+        </article>
+        <article class="generation card-panel">
+          <h4>R35 (2007)</h4>
+          <p style="color:var(--muted)">Reborn GT-R with VR38DETT engine and modern tech.</p>
+        </article>
+      </div>
+
+      <div style="margin-top:18px" class="card-panel">
+        <h4 class="neon-text">Performance Comparison</h4>
+        <table>
+          <thead>
+            <tr><th>Gen</th><th>Engine</th><th>Power</th><th>0-100 km/h</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>R32</td><td>RB20/26</td><td>~200–300hp</td><td>~6s</td></tr>
+            <tr><td>R33</td><td>RB26</td><td>~250–300hp</td><td>~5.8s</td></tr>
+            <tr><td>R34</td><td>RB26DETT</td><td>~276hp (stock)</td><td>~5.2s</td></tr>
+            <tr><td>R35</td><td>VR38DETT</td><td>~480hp+</td><td>~3.5s</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DEALERSHIP / Contact Form -->
+    <section id="dealership" data-animate>
+      <h3 class="neon-text">Dealership — Featured Car</h3>
+      <div class="grid two-col">
+        <div class="card-panel">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:140px;height:90px;border-radius:8px;overflow:hidden"><img src="7949f1c16e34452ae34fe2b72ff8e1fd.jpg" alt="Nissan skylone"></div>
+            <div>
+              <h4 style="margin:0">Nissan Skyline GT-R R34 V-Spec</h4>
+              <div style="color:var(--neon);font-weight:700;margin-top:6px">Price: USD 65,000 (example)</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <strong style="color:var(--neon)">Full Specifications</strong>
+            <table style="margin-top:8px">
+              <tbody>
+                <tr><th>Year</th><td>1999</td></tr>
+                <tr><th>Mileage</th><td>78,000 km</td></tr>
+                <tr><th>Color</th><td>Midnight Purple / Bayside Blue / Custom</td></tr>
+                <tr><th>Condition</th><td>Well-maintained, service records available</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="card-panel">
+          <h4>Contact Seller</h4>
+          <form id="contact-form" novalidate>
+            <div class="row"><input type="text" id="name" placeholder="Your full name" required></div>
+            <div class="row" style="margin-top:10px"><input type="tel" id="phone" placeholder="Phone number" required></div>
+            <div style="margin-top:10px"><select id="model"><option>R34 V-Spec</option><option>R32</option><option>R33</option><option>R35</option></select></div>
+            <div style="margin-top:10px"><textarea id="msg" rows="4" placeholder="Message (interested in test drive, more photos...)" required></textarea></div>
+            <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+              <button type="submit" class="btn neon">Send Inquiry</button>
+              <div id="form-status" style="color:var(--muted)"></div>
+            </div>
+            <div id="form-error" class="error" style="display:none"></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <footer style="margin-top:40px;text-align:center;color:var(--muted);font-size:13px;">© Nissan Skyline GT-R Showcase — demo site</footer>
+  </main>
+
+  <script>
+    // -------------------- small helpers --------------------
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+
+    // Animated subtitle (typed effect)
+    (function(){const lines=['Legendary RB26 twin-turbo','All-wheel drive precision','Icon of an era'];let i=0,j=0,el=document.getElementById('animated-sub');function tick(){if(!el) return;el.textContent='';const text=lines[i];j++;el.textContent=text.slice(0,j);if(j>=text.length){i=(i+1)%lines.length;j=0;setTimeout(tick,1200)}else setTimeout(tick,90)};tick();})();
+
+    // Simple intersection observer to trigger fade-ins
+    const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('in')})},{threshold:0.12});document.querySelectorAll('[data-animate]').forEach(n=>io.observe(n));
+
+    // Slider logic
+    (function(){const slides=document.getElementById('slides');const dots=Array.from(document.querySelectorAll('.dot'));let idx=0;function show(i){slides.style.transform=`translateX(${-i*100}%)`;dots.forEach(d=>d.classList.remove('active'));dots[i].classList.add('active')}document.getElementById('prev').addEventListener('click',()=>{idx=(idx-1+dots.length)%dots.length;show(idx)});document.querySelector('#js-slider').addEventListener('click',()=>{});dots.forEach((d,i)=>d.addEventListener('click',()=>{idx=i;show(idx)}));let auto=setInterval(()=>{idx=(idx+1)%dots.length;show(idx)},4000);show(0);})();
+
+    // Thumbs click change main preview
+    Array.from(document.querySelectorAll('.thumb img')).forEach((img,i)=>img.addEventListener('click',()=>{document.getElementById('main-car').src=img.src}));
+
+    // Contact form validation (basic)
+    document.getElementById('contact-form').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('name').value.trim();const phone=document.getElementById('phone').value.trim();const msg=document.getElementById('msg').value.trim();const err=document.getElementById('form-error');err.style.display='none';err.textContent='';if(name.length<3){err.style.display='block';err.textContent='Please enter your full name.';return}if(!/^\+?[0-9\s\-()]{6,20}$/.test(phone)){err.style.display='block';err.textContent='Please enter a valid phone number.';return}if(msg.length<8){err.style.display='block';err.textContent='Message is too short.';return}document.getElementById('form-status').textContent='Sending...';setTimeout(()=>{document.getElementById('form-status').textContent='Inquiry sent — seller will contact you.';document.getElementById('contact-form').reset()},900)});
+
+    // Accessibility: allow left/right arrow for slider
+    document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft') document.getElementById('prev').click(); if(e.key==='ArrowRight') document.querySelectorAll('.dot')[1].click()});
+  </script>
+</body>
+</html>
